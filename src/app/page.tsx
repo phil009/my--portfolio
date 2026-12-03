@@ -1,41 +1,33 @@
-"use client";
-import SearchlightCursor from "./components/cursor-effect";
-import Profile from "./components/profile";
-import Projects from "./components/projects";
-import SkillsAndTools from "./components/skills-and-tools";
-import ThemeToggle from "./components/theme-toggle";
-import WorkExperience from "./components/work-experience";
+import About from "./components/about";
+import Contact from "./components/contact";
+import Cursor from "./components/cursor";
+import Experience from "./components/experience";
+import Header from "./components/header";
+import Hero from "./components/hero";
+import Preloader from "./components/preloader";
+import Services from "./components/services";
+import { SideRail, TalkBadge } from "./components/side-rail";
+import Stack from "./components/stack";
+import Work from "./components/work";
 
 export default function Home() {
     return (
-        <div className="relative bg-gray-50 dark:bg-gray-800">
-            {/* Theme toggle */}
-            <div className="fixed z-50 top-8 right-12">
-                <ThemeToggle />
-            </div>
-
-            {/* Main layout container */}
-            <div className="flex flex-col lg:flex-row min-h-screen relative z-10">
-                {/* Profile sidebar - fixed on large screens */}
-                <div className="w-full lg:w-1/3 lg:fixed lg:inset-y-0 lg:left-0 h-auto lg:h-full border-b lg:border-r border-gray-200 bg-gray-200/90 dark:border-gray-900 dark:bg-gray-900/90 bg-opacity-90 backdrop-blur-sm relative overflow-hidden">
-                    <div className="p-8 h-full relative z-10">
-                        <Profile />
-                    </div>
-                </div>
-
-                {/* Content area - scrollable */}
-                <div className="w-full lg:w-2/3 lg:ml-[33.333333%] relative overflow-x-hidden">
-                    <div className="p-4 lg:p-8">
-                        <div className="grid gap-8 mt-8 pb-16">
-                            <Projects />
-                            <SkillsAndTools />
-                            <WorkExperience />
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <SearchlightCursor />
-        </div>
+        <>
+            <Preloader />
+            <Header />
+            <SideRail />
+            <TalkBadge />
+            <main>
+                <Hero />
+                <About />
+                <Services />
+                <Work />
+                <Experience />
+                <Stack />
+                <Contact />
+            </main>
+            <div className="grain" aria-hidden />
+            <Cursor />
+        </>
     );
 }
