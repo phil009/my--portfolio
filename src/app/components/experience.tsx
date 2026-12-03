@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
-import { EXPERIENCES } from "../data";
+import { EDUCATION, EXPERIENCES } from "../data";
 import { EASE, FadeUp, GhostLetter, SectionHeading } from "./motion";
 
 export default function Experience() {
@@ -93,6 +93,26 @@ export default function Experience() {
                             </FadeUp>
                         );
                     })}
+
+                    <FadeUp className="mt-20" y={20}>
+                        <p className="mb-6 text-xs uppercase tracking-[0.3em] text-muted">Education</p>
+                        <div className="border-t border-line">
+                            {EDUCATION.map((ed) => (
+                                <div
+                                    key={ed.degree}
+                                    className="grid grid-cols-1 gap-x-6 gap-y-1 border-b border-line py-6 md:grid-cols-[11rem_1fr]"
+                                >
+                                    <span className="text-xs uppercase tracking-[0.2em] text-muted md:pt-1.5">{ed.period}</span>
+                                    <span>
+                                        <span className="block text-[clamp(1.1rem,1.6vw,1.6rem)] font-normal leading-tight">
+                                            {ed.degree}
+                                        </span>
+                                        <span className="mt-1 block text-sm text-paper/60">{ed.school}</span>
+                                    </span>
+                                </div>
+                            ))}
+                        </div>
+                    </FadeUp>
                 </div>
             </div>
         </section>

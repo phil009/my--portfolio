@@ -6,10 +6,10 @@ import {
     nyangu,
     obliquepath,
     tennaa,
-    virtualCardDashboard,
 } from "./components/AppImages";
 
 export const EMAIL = "philipogboh60@gmail.com";
+export const CV = { href: "/Philip-Ogboh-CV.pdf", file: "Philip-Ogboh-CV.pdf" };
 
 export const SOCIALS = [
     { short: "GH", label: "GitHub", href: "https://github.com/phil009" },
@@ -31,7 +31,7 @@ export const NAV = [
 ];
 
 export const RIBBON_A = ["Frontend", "Fullstack", "Next.js", "TypeScript", "React Native", "Systems"];
-export const RIBBON_B = ["Creative Engineering", "UI/UX", "PropTech", "FinTech", "SaaS", "Motion", "Product"];
+export const RIBBON_B = ["Creative Engineering", "UI/UX", "PropTech", "FinTech", "Payments", "SaaS", "Motion", "Product"];
 
 export const SERVICES = [
     {
@@ -52,7 +52,11 @@ export interface Project {
     id: number;
     name: string;
     description: string;
-    imageUrl: StaticImageData;
+    /** screenshot; projects without one get a typographic poster card */
+    imageUrl?: StaticImageData;
+    /** optional logo shown on the poster card */
+    logo?: string;
+    platform?: string;
     liveUrl?: string;
     githubUrl?: string;
     technologies: string[];
@@ -61,43 +65,52 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
     {
-        id: 10,
-        name: "HYGEN",
-        description:
-            "Full-stack service dispatch and payments platform for a hygiene and facility-services company, built solo end to end. Paystack quotes and subscriptions, LGA-based staff dispatch, magic-link field portal, Postgres RLS and 15 transactional emails across three portals.",
-        imageUrl: hygen,
-        liveUrl: "https://hygen.com.co",
-        technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Paystack", "Resend", "Framer Motion"],
-        finished: true,
-    },
-    {
-        id: 9,
-        name: "Virtual Card Dashboard",
-        description:
-            "A fintech dashboard concept for a virtual payment card, an NGN wallet and transaction history: revealable card with freeze toggle, quick actions, spend-vs-limit tracking and filterable history.",
-        imageUrl: virtualCardDashboard,
-        liveUrl: "https://virtual-card-dashboard-chi.vercel.app/",
-        technologies: ["Next.js", "TypeScript", "Tailwind CSS"],
-        finished: true,
-    },
-    {
         id: 8,
         name: "Tennaa",
         description:
-            "Event vendor marketplace connecting planners with vetted service providers in Nigeria: discovery with search and filters, rich vendor profiles, multi-step booking and AI-assisted recommendations.",
+            "A Nigerian event vendor marketplace connecting event planners with vendors across categories: vendor and customer portals, a waitlist landing page and a Supabase backend.",
         imageUrl: tennaa,
         liveUrl: "https://tennaa.xyz",
-        technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Radix UI", "React 19"],
+        technologies: ["Next.js", "Supabase", "TypeScript", "Tailwind CSS", "Railway"],
         finished: false,
     },
     {
         id: 6,
         name: "Brains Specialist Hospital",
         description:
-            "Official hospital website built for SEO performance and organic visibility: semantic HTML, schema markup, optimised metadata and a responsive design for local patient discovery.",
+            "Official hospital website built around SEO performance: schema markup, semantic HTML, local search optimisation and strong Core Web Vitals.",
         imageUrl: bhs,
         liveUrl: "https://brainsspecialisthospital.com.ng",
         technologies: ["Next.js", "TypeScript", "Tailwind CSS"],
+        finished: true,
+    },
+    {
+        id: 10,
+        name: "HYGEN",
+        description:
+            "Book cleaning services anywhere in Nigeria. Built for the Hygen startup with staff and admin portals that run the whole process, from Paystack quotes and subscriptions to field dispatch.",
+        imageUrl: hygen,
+        liveUrl: "https://hygen.com.co",
+        technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Paystack"],
+        finished: true,
+    },
+    {
+        id: 11,
+        name: "Ovation",
+        description:
+            "Capture, total and report donations at honouring events. An installable, offline-first PWA built for noisy, dim halls and accessible to everyone in the room.",
+        logo: "/ovation-lockup-white.svg",
+        platform: "Installable PWA",
+        technologies: ["Next.js", "PWA", "TypeScript", "React 19", "Dexie"],
+        finished: false,
+    },
+    {
+        id: 12,
+        name: "Hedge",
+        description:
+            "A privacy-first content blocker with built-in accountability. On-device DNS filtering on Windows and Android, tamper lockdown, a Cloudflare Workers API that alerts partners, and a passwordless partner dashboard.",
+        platform: "Windows · Android · Web",
+        technologies: ["TypeScript", "Kotlin", "Cloudflare Workers", "D1", "Hono", "React"],
         finished: true,
     },
     {
@@ -108,6 +121,15 @@ export const PROJECTS: Project[] = [
         imageUrl: nyangu,
         liveUrl: "https://www.nyangu.com/",
         technologies: ["Next.js", "Tailwind", "Shadcn", "Tanstack Query", "TypeScript"],
+        finished: true,
+    },
+    {
+        id: 13,
+        name: "Aerrand",
+        description:
+            "Cross-platform parcel delivery app with real-time Socket.io tracking, Google Maps and push notifications, backed by REST APIs for orders, driver assignment and auth.",
+        platform: "iOS · Android",
+        technologies: ["React Native", "Socket.io", "Node.js", "Express", "MongoDB"],
         finished: true,
     },
     {
@@ -138,48 +160,36 @@ export const EXPERIENCES = [
         company: "Telah.ng",
         link: "https://telah.ng",
         period: "Jul 2025 — Present",
-        stack: "React, Next.js, TypeScript, Matchmaker.js",
+        stack: "React, Next.js, TypeScript, Matchmaker.js, Supabase",
         points: [
-            "Architect and maintain a PropTech platform serving property managers and tenants across Nigeria, processing thousands of transactions monthly.",
-            "Engineered automated invoicing, rent tracking and tenant communication with real-time dashboard analytics, cutting administrative overhead by 95%.",
-            "Implemented secure authentication, encrypted document management and automated notification workflows.",
-            "Optimised for a mobile-first user base with sub-second load times and reliable payment processing.",
+            "Architect and maintain a PropTech platform serving property managers and tenants across Nigeria, processing thousands of financial transactions monthly.",
+            "Engineered automated invoicing, rent tracking and real-time dashboard analytics, a recurring-payment and financial-tracking system that cut administrative overhead by 95%.",
+            "Implemented enterprise-grade security, encrypted document management and mobile-first performance for users on variable networks.",
+            "Drive cross-functional work integrating the property manager and tenant portals for seamless payment collection and communication.",
         ],
     },
     {
         title: "Fullstack Engineer (Contract)",
         company: "Emergence Technologies",
         link: "https://www.linkedin.com/company/emergence-technologies-ltd/",
-        period: "Jun 2025 — May 2026",
-        stack: "Astro, Supabase, TypeScript",
+        period: "May 2025 — May 2026",
+        stack: "Astro, Supabase, TypeScript, React Native",
         points: [
-            "Delivered enterprise-scale applications for international clients, owning the lifecycle from design through production.",
-            "Led full-stack initiatives across UI/UX, frontend and backend engineering, documentation and QA.",
-            "Engineered scalable cross-platform solutions with React Native, TypeScript, Node.js and distributed databases.",
-        ],
-    },
-    {
-        title: "Fullstack Engineer (Contract)",
-        company: "Oblique Path / Aerrand",
-        link: "https://www.obliquepath.dev",
-        period: "Jan 2025 — Jun 2025",
-        stack: "React, React Native, Next.js, TypeScript, Express, MongoDB",
-        points: [
-            "Launched ObliquePath's corporate site and built custom web apps for enterprise clients.",
-            "Raised development velocity by 40% with a reusable component library.",
-            "Built Aerrand's cross-platform parcel delivery app with real-time Socket.io tracking, Google Maps and push notifications.",
-            "Built RESTful APIs for order workflows, driver assignment and authentication with Node.js and Express.",
+            "Architected and delivered enterprise-scale applications for international clients, owning the lifecycle from design through production.",
+            "Led full-stack initiatives across UI/UX, frontend and backend engineering, technical documentation and QA.",
+            "Engineered scalable cross-platform solutions with React Native, TypeScript, Node.js and distributed databases for global teams.",
         ],
     },
     {
         title: "Frontend Developer",
         company: "Geecore LLC",
         link: "https://geecorelimited.com",
-        period: "Mar 2024 — Jan 2025",
+        period: "Mar 2024 — May 2025",
         stack: "React, TypeScript, Node.js, Express",
         points: [
             "Spearheaded frontend development for an AI-powered web builder and a portfolio of template websites.",
             "Redesigned the corporate website around accessibility and UX, improving engagement and client acquisition.",
+            "Helped deploy AI-driven web solutions that pair machine learning with intuitive interfaces.",
         ],
     },
     {
@@ -190,8 +200,14 @@ export const EXPERIENCES = [
         stack: "HTML, CSS, JavaScript",
         points: [
             "Designed and developed template and portfolio sites for clients, from brief to delivery.",
+            "Delivered responsive, cross-browser sites to spec and managed projects independently.",
         ],
     },
+];
+
+export const EDUCATION = [
+    { degree: "MBA, Fintech & Blockchain", school: "Nexford University", period: "Sep 2026 — Present" },
+    { degree: "B.Sc. Computer Science", school: "University of Nigeria, Nsukka", period: "2018 — 2023" },
 ];
 
 export const STACK = [
@@ -203,9 +219,13 @@ export const STACK = [
     { name: "Astro", icon: "simple-icons:astro" },
     { name: "Node.js", icon: "simple-icons:nodedotjs" },
     { name: "Express", icon: "simple-icons:express" },
+    { name: "Hono", icon: "simple-icons:hono" },
+    { name: "Cloudflare Workers", icon: "simple-icons:cloudflareworkers" },
+    { name: "Kotlin", icon: "simple-icons:kotlin" },
     { name: "Tailwind CSS", icon: "simple-icons:tailwindcss" },
     { name: "MongoDB", icon: "simple-icons:mongodb" },
     { name: "PostgreSQL", icon: "simple-icons:postgresql" },
+    { name: "SQLite", icon: "simple-icons:sqlite" },
     { name: "Supabase", icon: "simple-icons:supabase" },
     { name: "Firebase", icon: "simple-icons:firebase" },
     { name: "Socket.io", icon: "simple-icons:socketdotio" },

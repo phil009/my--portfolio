@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { CV } from "../data";
 import { useApp } from "./app-provider";
 import { profilePic } from "./AppImages";
 import { FadeUp, GhostLetter, Mask, ScrollWords, SectionHeading } from "./motion";
@@ -15,7 +16,7 @@ const Avatar = (
 const STATEMENT: (string | React.ReactNode)[] = [
     ..."I'm".split(" "),
     Avatar,
-    ..."Philip, a fullstack engineer with 3+ years shipping production products across PropTech, FinTech & SaaS. I lead frontend teams, architect the systems underneath, and help startups delight humans on the other side of the screen.".split(
+    ..."Philip, a fullstack engineer with 3+ years shipping production products across PropTech, FinTech & SaaS, with real depth in payment and financing flows. I architect frontends that stay simple for everyday people, and the systems underneath them.".split(
         " ",
     ),
 ];
@@ -46,6 +47,14 @@ export default function About() {
                         >
                             Contact Me
                         </button>
+                        <a
+                            href={CV.href}
+                            download={CV.file}
+                            data-cursor="Download"
+                            className="slash-link text-[clamp(1.1rem,1.5vw,1.6rem)] tracking-wide"
+                        >
+                            Download CV ↓
+                        </a>
                         <span className="flex items-center gap-3 text-sm text-muted">
                             <motion.span
                                 className="block h-3 w-8 bg-accent"
