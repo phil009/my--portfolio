@@ -104,7 +104,7 @@ export default function Hero() {
                     transition={{ duration: 1, ease: EASE, delay: 0.3 }}
                 >
                     <span className="h-px w-10 bg-accent" />
-                    Philip N. Ogboh — Fullstack Engineer
+                    Philip N. Ogboh — Fullstack Engineer · Frontend Specialist
                 </motion.p>
 
                 <h1 className="text-[clamp(2.7rem,6.4vw,7.6rem)] font-medium leading-[1.12] tracking-[-0.035em]">

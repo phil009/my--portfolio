@@ -2,7 +2,7 @@
 
 import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { useRef, useState } from "react";
-import { EMAIL, SOCIALS } from "../data";
+import { CV, EMAIL, SOCIALS } from "../data";
 import { useApp } from "./app-provider";
 import { EASE, FadeUp, Mask, SectionHeading } from "./motion";
 
@@ -72,6 +72,11 @@ export default function Contact() {
                                         </a>
                                     </li>
                                 ))}
+                                <li>
+                                    <a href={CV.href} download={CV.file} data-cursor="Download" className="slash-link text-accent">
+                                        CV ↓
+                                    </a>
+                                </li>
                             </ul>
                         </div>
                         <div className="md:text-right">

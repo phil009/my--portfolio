@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { Fragment, useEffect, useState } from "react";
-import { EMAIL, NAV, SOCIALS } from "../data";
+import { CV, EMAIL, NAV, SOCIALS } from "../data";
 import { useApp } from "./app-provider";
 import { EASE, EASE_IN_OUT } from "./motion";
 
@@ -88,6 +88,20 @@ export default function Header() {
                                 </a>
                             </Fragment>
                         ))}
+                        <span className="h-1 w-1 rounded-full bg-accent" />
+                        <a
+                            href={CV.href}
+                            download={CV.file}
+                            aria-label="Download CV"
+                            className="group relative overflow-hidden px-1"
+                        >
+                            <span className="block transition-transform duration-500 ease-expo group-hover:-translate-y-full">
+                                CV
+                            </span>
+                            <span className="absolute inset-x-1 top-full block transition-transform duration-500 ease-expo group-hover:-translate-y-full">
+                                ↓
+                            </span>
+                        </a>
                     </nav>
                     <span className="md:hidden" />
 
@@ -182,12 +196,15 @@ export default function Header() {
                             <a href={`mailto:${EMAIL}`} className="text-lg hover:text-accent md:text-2xl">
                                 {EMAIL}
                             </a>
-                            <div className="flex gap-6 text-muted">
+                            <div className="flex flex-wrap gap-x-6 gap-y-2 text-muted">
                                 {SOCIALS.filter((s) => s.short !== "EM").map((s) => (
                                     <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="hover:text-paper">
                                         {s.label}
                                     </a>
                                 ))}
+                                <a href={CV.href} download={CV.file} className="text-accent hover:text-paper">
+                                    Download CV ↓
+                                </a>
                             </div>
                         </motion.div>
                     </motion.div>
