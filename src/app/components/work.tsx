@@ -1,7 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "framer-motion";
+import {
+    motion,
+    useMotionValueEvent,
+    useScroll,
+    useSpring,
+    useTransform,
+} from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { PROJECTS, type Project } from "../data";
 import { EASE, GhostLetter, SectionHeading } from "./motion";
@@ -18,10 +24,16 @@ function Poster({ project }: { project: Project }) {
                 aria-hidden
                 className="absolute -right-1/4 -top-1/3 h-[90%] w-[70%] rounded-full bg-accent/20 blur-3xl transition-opacity duration-1000 group-hover:opacity-60"
             />
-            <span className="relative self-end text-[10px] uppercase tracking-[0.28em] text-muted">{project.platform}</span>
+            <span className="relative self-end text-[10px] uppercase tracking-[0.28em] text-muted">
+                {project.platform}
+            </span>
             {project.logo ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={project.logo} alt={project.name} className="relative h-[clamp(2.2rem,3.6vw,3.4rem)] w-auto self-start" />
+                <img
+                    src={project.logo}
+                    alt={project.name}
+                    className="relative h-[clamp(2.2rem,3.6vw,3.4rem)] w-auto self-start"
+                />
             ) : (
                 <span className="relative self-start text-[clamp(3rem,5.4vw,5.6rem)] font-semibold uppercase leading-none tracking-[-0.03em] text-outline-strong">
                     {project.name}
@@ -36,7 +48,14 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
     const Wrapper = linked ? motion.a : motion.div;
     return (
         <Wrapper
-            {...(linked ? { href: project.liveUrl, target: "_blank", rel: "noreferrer", "data-cursor": "View" } : {})}
+            {...(linked
+                ? {
+                      href: project.liveUrl,
+                      target: "_blank",
+                      rel: "noreferrer",
+                      "data-cursor": "View",
+                  }
+                : {})}
             className={`group block w-[min(82vw,26rem)] shrink-0 lg:w-[clamp(20rem,25vw,30rem)] ${
                 index % 2 === 1 ? "lg:mt-[16vh]" : ""
             }`}
@@ -52,7 +71,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                         alt={project.name}
                         fill
                         sizes="(min-width: 1024px) 30vw, 85vw"
-                        className="object-cover transition-[transform,filter] [transition-duration:1400ms] ease-expo group-hover:scale-[1.07] lg:grayscale-[0.35] lg:group-hover:grayscale-0"
+                        className="object-cover grayscale-0 hover:grayscale-0 transition-[transform,filter] [transition-duration:1400ms] ease-expo group-hover:scale-[1.07] lg:grayscale-[0.35] lg:group-hover:grayscale-0"
                     />
                 ) : (
                     <Poster project={project} />
@@ -96,7 +115,11 @@ export default function Work() {
             setHorizontal(mq.matches);
             const track = trackRef.current;
             if (!track) return;
-            setDistance(mq.matches ? Math.max(0, track.scrollWidth - window.innerWidth) : 0);
+            setDistance(
+                mq.matches
+                    ? Math.max(0, track.scrollWidth - window.innerWidth)
+                    : 0,
+            );
         };
         measure();
         const ro = new ResizeObserver(measure);
@@ -108,14 +131,26 @@ export default function Work() {
         };
     }, []);
 
-    const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
-    const smooth = useSpring(scrollYProgress, { stiffness: 110, damping: 28, mass: 0.35 });
+    const { scrollYProgress } = useScroll({
+        target: sectionRef,
+        offset: ["start start", "end end"],
+    });
+    const smooth = useSpring(scrollYProgress, {
+        stiffness: 110,
+        damping: 28,
+        mass: 0.35,
+    });
     const x = useTransform(smooth, [0, 1], [0, -distance]);
     const bgX = useTransform(smooth, [0, 1], ["5%", "-25%"]);
     const bar = useTransform(smooth, [0, 1], [0, 1]);
 
     useMotionValueEvent(scrollYProgress, "change", (v) => {
-        setCurrent(Math.min(PROJECTS.length, Math.max(1, Math.round(v * (PROJECTS.length - 1)) + 1)));
+        setCurrent(
+            Math.min(
+                PROJECTS.length,
+                Math.max(1, Math.round(v * (PROJECTS.length - 1)) + 1),
+            ),
+        );
     });
 
     return (
@@ -123,9 +158,17 @@ export default function Work() {
             id="work"
             ref={sectionRef}
             className="relative"
-            style={{ height: horizontal ? `calc(100vh + ${distance}px)` : undefined }}
+            style={{
+                height: horizontal ? `calc(100vh + ${distance}px)` : undefined,
+            }}
         >
-            <div className={horizontal ? "sticky top-0 flex h-screen flex-col overflow-hidden" : "relative overflow-hidden py-24"}>
+            <div
+                className={
+                    horizontal
+                        ? "sticky top-0 flex h-screen flex-col overflow-hidden"
+                        : "relative overflow-hidden py-24"
+                }
+            >
                 {/* outlined backdrop words */}
                 <motion.div
                     aria-hidden
@@ -137,21 +180,34 @@ export default function Work() {
 
                 <div className="shell relative z-10 pt-[clamp(6rem,14vh,9rem)]">
                     <div className="flex items-end justify-between">
-                        <SectionHeading title="Portfolio" index="03" />
+                        <SectionHeading
+                            title="Portfolio"
+                            index="03"
+                        />
                         <div className="hidden items-center gap-4 pb-1 text-xs tabular-nums tracking-[0.25em] text-muted lg:flex">
-                            <span className="text-paper">{String(current).padStart(2, "0")}</span>
+                            <span className="text-paper">
+                                {String(current).padStart(2, "0")}
+                            </span>
                             <span className="relative block h-px w-28 bg-line">
                                 <motion.span
                                     className="absolute inset-0 origin-left bg-accent"
                                     style={{ scaleX: bar }}
                                 />
                             </span>
-                            <span>{String(PROJECTS.length).padStart(2, "0")}</span>
+                            <span>
+                                {String(PROJECTS.length).padStart(2, "0")}
+                            </span>
                         </div>
                     </div>
                 </div>
 
-                <div className={horizontal ? "relative z-10 flex flex-1 items-center" : "relative z-10 mt-16"}>
+                <div
+                    className={
+                        horizontal
+                            ? "relative z-10 flex flex-1 items-center"
+                            : "relative z-10 mt-16"
+                    }
+                >
                     <motion.div
                         ref={trackRef}
                         style={{ x: horizontal ? x : 0 }}
@@ -163,18 +219,27 @@ export default function Work() {
                     >
                         {horizontal && (
                             <div className="flex w-[clamp(14rem,18vw,22rem)] shrink-0 flex-col justify-center">
-                                <GhostLetter letter="p" className="text-[clamp(14rem,20vw,24rem)]" />
+                                <GhostLetter
+                                    letter="p"
+                                    className="text-[clamp(14rem,20vw,24rem)]"
+                                />
                             </div>
                         )}
                         {PROJECTS.map((p, i) => (
-                            <ProjectCard key={p.id} project={p} index={i} />
+                            <ProjectCard
+                                key={p.id}
+                                project={p}
+                                index={i}
+                            />
                         ))}
                         {horizontal && (
                             <div className="flex h-[clamp(15rem,19vw,22.5rem)] w-[clamp(16rem,20vw,24rem)] shrink-0 flex-col justify-end border-l border-line pl-10">
                                 <p className="text-[clamp(1.4rem,2vw,2.2rem)] leading-snug">
                                     More in the
                                     <br />
-                                    <span className="font-serif italic text-accent">works.</span>
+                                    <span className="font-serif italic text-accent">
+                                        works.
+                                    </span>
                                 </p>
                                 <a
                                     href="https://github.com/phil009"

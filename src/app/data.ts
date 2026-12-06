@@ -1,10 +1,12 @@
 import type { StaticImageData } from "next/image";
 import {
+    aerrand,
     bhs,
     citychurch,
     hygen,
     nyangu,
     obliquepath,
+    ovation,
     tennaa,
 } from "./components/AppImages";
 
@@ -65,30 +67,10 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
     {
-        id: 8,
-        name: "Tennaa",
-        description:
-            "A Nigerian event vendor marketplace connecting event planners with vendors across categories: vendor and customer portals, a waitlist landing page and a Supabase backend.",
-        imageUrl: tennaa,
-        liveUrl: "https://tennaa.xyz",
-        technologies: ["Next.js", "Supabase", "TypeScript", "Tailwind CSS", "Railway"],
-        finished: false,
-    },
-    {
-        id: 6,
-        name: "Brains Specialist Hospital",
-        description:
-            "Official hospital website built around SEO performance: schema markup, semantic HTML, local search optimisation and strong Core Web Vitals.",
-        imageUrl: bhs,
-        liveUrl: "https://brainsspecialisthospital.com.ng",
-        technologies: ["Next.js", "TypeScript", "Tailwind CSS"],
-        finished: true,
-    },
-    {
         id: 10,
         name: "HYGEN",
         description:
-            "Book cleaning services anywhere in Nigeria. Built for the Hygen startup with staff and admin portals that run the whole process, from Paystack quotes and subscriptions to field dispatch.",
+        "Book cleaning services anywhere in Nigeria. Built for the Hygen startup with staff and admin portals that run the whole process, from Paystack quotes and subscriptions to field dispatch.",
         imageUrl: hygen,
         liveUrl: "https://hygen.com.co",
         technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Paystack"],
@@ -98,11 +80,23 @@ export const PROJECTS: Project[] = [
         id: 11,
         name: "Ovation",
         description:
-            "Capture, total and report donations at honouring events. An installable, offline-first PWA built for noisy, dim halls and accessible to everyone in the room.",
+        "Capture, total and report donations at honouring events. An installable, offline-first PWA built for noisy, dim halls and accessible to everyone in the room.",
         logo: "/ovation-lockup-white.svg",
         platform: "Installable PWA",
+        imageUrl: ovation,
+        liveUrl: "https://ovation-web-eta.vercel.app/welcome",
         technologies: ["Next.js", "PWA", "TypeScript", "React 19", "Dexie"],
-        finished: false,
+        finished: true,
+    },
+    {
+        id: 6,
+        name: "Brains Specialist Hospital",
+        description:
+        "Official hospital website built around SEO performance: schema markup, semantic HTML, local search optimisation and strong Core Web Vitals.",
+        imageUrl: bhs,
+        liveUrl: "https://brainsspecialisthospital.com.ng",
+        technologies: ["Next.js", "TypeScript", "Tailwind CSS"],
+        finished: true,
     },
     {
         id: 12,
@@ -117,7 +111,7 @@ export const PROJECTS: Project[] = [
         id: 3,
         name: "Nyangu",
         description:
-            "Directed the frontend team that architected and deployed Nyangu, a real estate marketplace connecting renters, agents, hotel owners and landlords nationwide.",
+        "Directed the frontend team that architected and deployed Nyangu, a real estate marketplace connecting renters, agents, hotel owners and landlords nationwide.",
         imageUrl: nyangu,
         liveUrl: "https://www.nyangu.com/",
         technologies: ["Next.js", "Tailwind", "Shadcn", "Tanstack Query", "TypeScript"],
@@ -127,20 +121,32 @@ export const PROJECTS: Project[] = [
         id: 13,
         name: "Aerrand",
         description:
-            "Cross-platform parcel delivery app with real-time Socket.io tracking, Google Maps and push notifications, backed by REST APIs for orders, driver assignment and auth.",
+        "Cross-platform parcel delivery app with real-time Socket.io tracking, Google Maps and push notifications, backed by REST APIs for orders, driver assignment and auth.",
         platform: "iOS · Android",
-        technologies: ["React Native", "Socket.io", "Node.js", "Express", "MongoDB"],
+        imageUrl: aerrand,
+        technologies: ["Flutter", "Socket.io", "Node.js", "Express", "MongoDB"],
+        liveUrl: "https://aerrand.com",
         finished: true,
     },
     {
         id: 1,
         name: "Oblique Path",
         description:
-            "Responsive platform showcasing AI-powered automation for service businesses, with case studies, testimonials, conversion-focused CTAs and SEO-optimised static content.",
+        "Responsive platform showcasing AI-powered automation for service businesses, with case studies, testimonials, conversion-focused CTAs and SEO-optimised static content.",
         imageUrl: obliquepath,
         liveUrl: "https://www.obliquepath.dev/",
         technologies: ["Next.js", "Tailwind", "Shadcn", "Framer Motion", "TypeScript", "Node.js", "Express", "Resend"],
         finished: true,
+    },
+    {
+        id: 8,
+        name: "Tennaa",
+        description:
+            "A Nigerian event vendor marketplace connecting event planners with vendors across categories: vendor and customer portals, a waitlist landing page and a Supabase backend.",
+        imageUrl: tennaa,
+        liveUrl: "https://tennaa.xyz",
+        technologies: ["Next.js", "Supabase", "TypeScript", "Tailwind CSS", "Railway"],
+        finished: false,
     },
     {
         id: 2,
