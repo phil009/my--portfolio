@@ -9,6 +9,8 @@ import bhs from "../assets/brains-specialist-hospital.png";
 import hygen from "../assets/hygen.png";
 import tennaa from "../assets/tennaa.png";
 import virtualCardDashboard from "../assets/virtual-card-dashboard.png";
+import ovation from "../assets/ovation.png";
+import aerrand from "../assets/aerrand.png"
 
 export {
     profilePic,
@@ -22,4 +24,6 @@ export {
     hygen,
     tennaa,
     virtualCardDashboard,
+    ovation,
+    aerrand
 };
